@@ -1,0 +1,246 @@
+I feel like this has probably been my
+most popular series so I hope you enjoy
+it hello everyone what is up and welcome
+back to my channel in today's video
+we're going to be talking through how
+you can use msal to get an access token
+from a front end and send it to a back
+end and be authorized so this is using
+the on behalf of flow in Microsoft in
+order to basically get a access token
+for one like service from another
+service and so that is what we're going
+to be doing in today's episode I feel
+like this has probably been my most
+popular series so I hope you enjoy it
+and if you do please give me some like
+tips or comments on what it is you would
+like to see next in this video series as
+well as that do be sure to check out my
+previous episodes on this because you
+will need to use those episodes to
+configure your app registrations and
+your set like API service and your front
+end Service as well but hopefully as
+long as you've done that this should
+work just as intended without further ad
+do let's get into the video so I'm just
+going to show you what we've done so far
+since the previous like episode it
+wasn't really an episode it was just me
+coding live with carer AI and rewriting
+the front end so that I had a list of
+students and I had to like two pages
+rather than just the single login button
+and the reason why I wanted to do that
+is because I want to show you how you
+can lock down certain functions from a
+front end I want to show you how you can
+talk to the back end to get an access
+token to do certain commands and that
+was the best way to do it by having a
+page that actually brings data back so
+as you can see here we have this list of
+student data that is currently open to
+the public I'm not logged in and I can
+see this and that's really really bad we
+don't want that to be the case we want
+to make sure that this data is locked
+down and only people who are accessed
+and authorized to use the like site can
+actually get this data so what I'm going
+to do is I am going to my code and I am
+just going to add the dependency back in
+so here you can see there's a dependency
+here which basically says you need to
+have the access as user scope so that is
+what I'm going to add for my students
+router and that's going to mean that
+when I now refresh this
+page I am going to get a 401 so you can
+see I've got a 401 here but even when I
+log in now I'm still going to get a 401
+because I haven't connected the front
+end and the back end together so this is
+just going to throw a 401 because I AR
+actually sending an access token to the
+back end from the front end so let's go
+through how you can do that now so
+typically when you are using msal you
+can do that one or two ways in react so
+the first way you can do that is by
+getting the token directly in a react
+component this is probably used for
+people who are just wanting to do it
+direct from react I don't want to do
+that I want to create an Interceptor
+that is going to be done for all API
+calls that use that Interceptor rather
+rather than having it everywhere
+littered in my react code base so I'm
+going to create an API client that then
+adds that access token to the headers so
+this is the way you can do that by
+getting the access token outside of
+react by using just plain all typescript
+so that's what we're going to be doing
+today so I am going to go to my student
+API service here and as you can see at
+the moment this just directly calls the
+API from axio but what we're going to do
+is we're going to create a new file
+called API client so all of these end
+points need to be using a access token
+so we're going to change them to use an
+API client that then adds the access
+token
+on so now we have created an API client
+what we're going to do is we're going to
+do um we're going to get the instance of
+MSL
+uh
+don't and then I always just add the
+Imports in and then we're also going to
+set the API URL to be
+here we're going to create a axus like
+base
+URL and then we're going to create an
+Interceptor so as you can see GitHub
+code palette is really really great and
+it's already done the majority of this
+for me so is creating an um Interceptor
+that is going to get an the active
+account currently and if that active
+account exists then it's going to try
+and acquire that token silently and then
+it's going to add the access token to
+the authorization header so that is
+pretty much all I need to do in order to
+get that working so I'm just going to
+change this scope to be the scope that I
+need which if we go to our main python
+um file here we can just remove what was
+there and replace it with this GitHub
+Cod pilette is good in some ways but
+sometimes it misses things out like this
+so as you can see that's been added now
+and the last thing that I need to do is
+I need to switch my um call here to be
+my API client so I need to change this
+to be my API
+and then I just need to
+import I'm just going to import that
+it's not detecting it annoyingly
+so now I have my API client
+imported I just need to switch all of
+these to use that API
+client why
+do the same
+here so now all of these use my API
+client and I can remove this API URL
+here and I can also remove axas from
+here as well which will be good because
+if we ever want to add new API end
+points we can just use the same API
+client rather than having to try and
+duplicate logic and having to create
+this access token in loads of different
+places so I'm just going to go back to
+my front end now and verify that this is
+working okay so it's uninitialized
+public client application you must call
+a wait the initialized function before
+attempting to call any other
+MSI that's fine so one of the things
+that we probably need to do in our API
+client is before we do our API client
+Interceptor we need to actually wrap
+this within um msal instance and just
+say initialize
+so this just makes sure that like the
+msent is actually initialized and you
+actually can get like the information
+that you need from it so now that that's
+added then everything should run
+smoothly I keep saying that but who who
+knows yes absolutely it is now working
+and if we put a break point in our
+code I'm just going to refresh this make
+sure that it all
+works and then I am going
+to put a break point
+and I'm just going to put a breake point
+in here because I want to verify that
+this is actually working so if I go into
+delete and I say delete you can see it's
+going into
+here and then it's going into
+[Music]
+here it's getting the access token you
+can see the access token is here and I'm
+just going to take this access token out
+and verify that that's the access token
+that I want and then I'm just going to
+continue
+new and see yep that that's deleted my
+my um user and if I just go to JWT doio
+I'm just going to verify the content of
+my access
+token I didn't copy it properly so I'm
+just going to go back in
+here and delete
+and
+continue as you can see this has all my
+user information in there so it's using
+my user Jon hotmail.co.uk and it is
+accessing as user so that's doing what I
+anticipate it to do and it has all the
+appropriate claims and things that I'm
+expecting it to have such as the scope
+accesses user and that is basically all
+I need to do in order to get the like
+front end communicating with the back
+end so of course course you can't just
+do this directly you need to do the
+initial setup that I outlined in my
+previous videos so I can link them there
+but that is pretty much all there is in
+order to send an access token from the
+front end to the back end and doing it
+in a way that doesn't like touch loads
+of different parts of your system it
+only is localized to one part of your
+system and if you wanted to use that API
+client for public endpoints for example
+you could do that by just having some
+sort of flag to say whether or not it's
+a public endo
+so that's everything and you'll see even
+if I log out
+now and I go back to here and I go to
+students again I'm going to get another
+401 and that's just because you need to
+be logged in in order to access that ino
+in the next video what we're going to be
+doing is we're going to actually be
+locking down this end point so that you
+can't actually get to it if you
+unauthorized so it'll just root you back
+to the homepage if you keep trying to
+get to this end point for example rather
+than just giving you this nasty error
+saying like request failed 41 we could
+do something differently as well we
+could have an an authenticated template
+there but I think the best thing to do
+is to if someone's trying to like gamify
+the system and try and hit end points
+that they shouldn't be able to access
+just to redirect them to the the
+homepage and that's all from me I hope
+you like this video if you did please
+can you give it a big Thumbs Up And
+subscribe I post weekly content on my
+YouTube and I also post daily content on
+my LinkedIn and I also post on my blog
+thank you for watching goodbye

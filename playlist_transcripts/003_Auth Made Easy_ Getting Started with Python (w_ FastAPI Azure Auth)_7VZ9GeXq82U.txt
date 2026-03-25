@@ -1,0 +1,385 @@
+hey everyone welcome back to my channel
+and I hope you're doing well today we're
+going to show you how to get up and
+running with Python's fast API and J so
+I just want to give a quick disclaimer
+that I am not a python developer I am
+doing python because it was the most
+requested backend for this series but I
+will also be doing other backends as
+well just because I had quite a few
+requests but different ones but python
+was the most requested so that's the one
+that I started with overall I would say
+it was quite simple to get up on running
+with python the biggest challenge that I
+had was finding the library that fit the
+best and I had to experiment with a few
+different libraries before I found the
+one that I was happiest with and so
+hopefully this video is quite clearcut
+and shows you quite clearly how to do it
+and I hope it gives you the information
+that you want without further Ado let's
+get into the video I hope you enjoy and
+I hope that it's useful so we're going
+to be using fast API aure off for our
+library to connect to aure from Fast API
+the reason why I've chosen this provider
+is because it seemed to be the best
+currently supported library that does
+authentication with a ja for fast API
+and whilst it's written by another
+company other than Microsoft it's it's
+written by intility I think it's called
+seems to have great support it has
+recently been updated and it's
+constantly updated it has a lot of usage
+people internally in Microsoft have been
+using it as well from like conversations
+that I've had and yeah it's a really
+nice library to work with there was
+another library that I considered but it
+hasn't been updated in like 2 years and
+when I looked at the feature to feature
+comparisons this was the clear winner so
+this is the one that we're going to be
+using we could also write our own
+Library if we wanted to but given that
+this is meant to be us getting up with
+um Azure authentication quickly I
+thought I would just use this third
+party one for now and if we did decide
+that we wanted to WR a hour on late
+library for this we could do that in the
+future so let's get started okay so the
+first thing that I'm going to do is I am
+going to create a python environment for
+our application so this is just going to
+be the environment that we can run on to
+install of our modules install um
+everything that we need in order to get
+the best API up and running
+so three
+and I can't type today
+so if I keep making mistakes that's why
+so now we've created our environment and
+we just need to activate that now so the
+way that you activate that is you just
+call source and you go into the folder
+location where the activate is and that
+will put you into the actual virtual
+environment once that's activated you
+will see here that we are now within our
+virtual environment and we can start
+installing the things that we want to so
+there are a couple of things that I need
+to install for fast API one is fast API
+itself and the other thing is uvicorn
+and they are the things that I needed to
+launch fast API and get it up and
+running so I'm just going to install
+those as
+well and as you can see they then get
+installed into both the bin folder and
+the library folder so you can check that
+they've been installed correctly and the
+only other thing that I'm going to
+install is the fast off as
+well you can of course like you can of
+course specify a version if you want to
+I'm just using the latest versions for
+each
+one so now that's all done what I'm
+going to do is I'm just going to create
+a very very basic fast API with an end
+point for a a students controller which
+basically returns a list of students so
+the way that I'm going to do that is I'm
+just going to create a file called main
+which is going to have my setup
+in and I'm going to have a folder for
+students and I'm going to have a
+students file which is going to be the
+which is where I'm going to put the
+router and the
+endpoint and I'm also going to have a
+Json file which which is going to have
+the student
+data and then I'm just going to go into
+something called mockaroo I really like
+this Library basically what it does is
+it allows you to create um test data
+which you can just use and it'll just
+create dummy data for your endpoint so
+I'm just going to go ahead and create
+some data for my
+students and yeah I'm then going to add
+that to my Json file that I've just
+created I'm not going to be American so
+I'm going to put it in the right format
+and then I'm just going to reduce the
+rows for a th000 because we don't need
+loads of data we just need data to like
+return from the actual thing
+so I'm just going to download that now
+and oops I did it in a CV you can
+specify which format you want it in and
+I want in adjacent format so I'm just
+going to make sure that I downloaded the
+right
+format and as you can see it's
+downloaded here exactly how I wanted and
+it has different names and email
+addresses and things like that and it's
+just really useful when you need to mock
+things up and when you need to display
+things Etc
+so I'm just going to put that in the
+students. Json file
+now cool so students. Json file is done
+and we are ready to use this and so I
+can then use this within the
+actual students. python file where I'm
+going to set up my routa and I'm going
+to set up the students. Jason like end
+point that returns all that that the
+students so let's just start creating
+the rouer and these are just like end
+points that you can find
+on and this is just documentation that
+you can find on Fast API on how to
+basically get up or outter up and
+running I don't know if anyone else
+relates to this but whenever you feel
+like you're being filmed or anything
+like that you just cannot type for the
+hell of
+you and you just make lots of mistakes
+because people are watching you
+so I'm just going to do a open my Json
+file and then I'm just going to return
+the Json response I'm not going to
+bother doing any sort of transformation
+or anything like that I'm literally just
+going to return it because we don't
+really care too much about what is in
+here we are just testing the actual end
+point and that it Returns what we want
+so now this endpoint is pretty much done
+we just need to set up the actual like
+configuration for that within the main
+file so we're going to set up the
+configuration for fast API and we're
+going to set up the configuration for
+the
+router so this some other like
+middleware we need to add so I'm just
+going to add cuse middleware this isn't
+necessarily going to be a problem right
+now but when we connect to our front end
+we do need to specify the URL that is
+going to be the front end to this so I'm
+just going to add some C middleware now
+so that we don't need to worry about
+doing that later and this is just from
+best
+api.
+middle.
+import and then yeah we can then add our
+router so we're just going to say we
+want to include our
+students
+rou and yeah we just need to import that
+as well
+and there you go and that should be
+everything so what I'm just going to do
+is I'm just going to test that this
+works and I'm just going to verify that
+we can actually launch this and it works
+how we wanted okay so got a little bit
+of an error right now
+yeah I just need this I just incorrectly
+spelled that but that's fine so that
+should just have an s on the end so it
+yeah that's just me being a bit
+silly typo
+so if we go to Local Host 800 and/ docks
+this will take us to the Swagger docks
+that get automatically generated with
+fast API and you can see that this is
+the end point that we've configured so
+if I try this out now this should
+actually return the thingy and it does
+not uh what is the error this time
+uh yeah okay so again just a typo me not
+putting the correct student students in
+there okay so now if I execute this
+should work yes so as you can see I've
+got all of the the users in there and
+that's just a test data that we used so
+now we verified that we have the end
+point and it's working we can now add
+the steps that are actually going to
+like hide this endpoint from the public
+because if this was deployed to a AWS or
+or azour or wherever or nlii or whatever
+someone could access this without
+logging in so let's go ahead and add our
+sh so the first thing that I'm going to
+do is I'm going to add a or. Pyon which
+is going to be what contains our scheme
+so we need to create a scheme in fast
+aure or and if you just go into the
+first API configuration it will tell you
+the scheme that you need to add
+so a little
+bit Yeah so here we have this aour
+scheme here which is basically the
+scheme what we're going to be using so
+we're deciding that we want to be using
+a single tenant as your authorization
+code if you remember in the previous
+episode you had the option between using
+like a single tenant or multiple tenant
+and we chose single tenant so that's the
+one what we're using but if you use
+multiple tenant there is also the
+multiple tenant setup here as well there
+is also BTC setup as well if you decide
+to do that
+too so I'm just going to add that in
+here and yeah you can just it will
+recognize that it is from Fast API and
+so you can just import that and then we
+just need to get the app client ID so
+the app client ID for this in here is
+going to be the client ID of the back
+end so if we go into
+our portal we can go into the
+applications and we can see we've got a
+back end and we've got a front end so
+I'm just going to go into the back end
+and I'm just going to get the client ID
+which is here once we've got the client
+ID we can then go into
+the off python file and we can go and we
+can put it in here
+we can also go into the tenant and
+replace with the tenant which is going
+to
+be this
+here and then we also need to set Scopes
+so Scopes is typically the name of the
+scope and then the description of the
+scope so you would
+have access as user for the description
+and then we would also go into the Expos
+an API and actually get the name of the
+scope which would be this
+here there's an additional thing that
+I'm going to enable here just because I
+am signed in as a guest onto my tenant
+just because I have a lot
+of because I am signing in as a guest on
+my tenant because I use a training email
+address so I'm just going to add allow
+guest users and I'm going to set that to
+be true because if I didn't add this
+then it would block the ability for
+guest users to be able to log in so
+that's the last thing I'm going to do
+here obviously in your thing in your
+situation it's entirely dependent on
+whether or not you want guest users to
+be enabled you can just lock it down to
+members of your actual tenant if you so
+wish and then the last thing that I'm
+going to do is I'm going to configure
+the open API Swagger documentation and
+what this is going to do is if we look
+at Swagger here for example at at the
+moment um you can see there's no ability
+to authorize your like and and test
+through here your actual end point
+so I am going to add the ability to do
+that which is this logic here and you
+can just copy this and you can just say
+okay this is the this is the Swagger off
+Vindication that we are
+using so so I'm just going to add that
+and then I'm just going to put that back
+to
+here and pass that into
+here so one thing to take note on is
+that like this here is going to be
+the front end client ID rather the
+backend client ID because we're
+impersonating the front end client ID
+when we're testing the actual retrieval
+of the token so I'm going to get the
+client idea for the front end as well
+from
+here and then similarly I'm just going
+to take the the scope again and I'm just
+going to use that here I can't actually
+remember if it wants the full scope or
+if it just wants the yes it wants the
+full scope so we just copy again the
+same scope that we did in the previous
+one so if I just go here and I take this
+scope there we
+go and there we go we have that scope so
+once we've added that scope the last
+thing we need to do is we need to put on
+this end point that this end point has a
+dependency on that scope so I'm just
+going to see what they suggest which is
+security Azure scheme so we can just use
+this dependency here for Azure security
+Azure
+scheme and that should do it I think
+so I'm just going to test that that
+works now so we'll see if that works so
+if I refresh this now I should get an
+authorize here which is what I do and
+when I press authorize I should be able
+to actually authorize onto my tenant so
+I'm just going to try and do that now
+right okay so there's a small thing that
+we need to do because we aren't actually
+the client that so the redirect URI is
+different we just need to actually add
+this redirect URI into our front end
+application
+so if we go to authentication here and
+we have the red redirect URI we can add
+this as a redirect URI obviously we can
+remove this in the future if we don't
+want to keep testing this way but this
+is a great way if you're working locally
+to be able to test the back end on its
+own without having to go through the
+front
+end so I'm just going to refresh that
+again and just going to try and
+authorize again now that I've added that
+redirect
+youri and that should work yes so we can
+see that that works now and yeah we can
+try it
+out and here we go you can see now that
+if we are logged in we get a 200 and if
+I log out actually I should get a
+401 uh let me log
+out yeah I get a Thor one unauthorized
+so you can see that actually this is
+authenticating on
+our on our point just as we anticipated
+so that's all for me today I hope you
+enjoyed this video and if you did please
+Contin give that a like and a thumbs up
+and subscribe I post on my YouTube and
+on my blog and I also post daily content
+on my LinkedIn thank you for watching
+guys goodbye

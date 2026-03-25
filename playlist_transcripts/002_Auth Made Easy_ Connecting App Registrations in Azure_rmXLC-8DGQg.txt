@@ -1,0 +1,214 @@
+hello guys it's Jade here and welcome
+back to my channel in part two of our
+msal authentication with react I am
+showing you how you would create a
+trusted relationship between a front-end
+application in AAR and a backend
+application in AAR what that requires us
+to do it requires us to create two app
+registrations and create a twisted
+relationship between each one and we do
+this by creating and exposing a scope on
+the API and then making that available
+on the front end and accessible through
+the front end so this is really
+important because we need this in order
+to be able to retrieve an access token
+from our front end for the API and also
+do that on behalf of the user and that
+means that we can then use that to then
+send to the API and get information
+about the user within the API and be
+able to do stuff with that user whilst
+also validating that user's identity so
+without further Ado let's get into the
+video so the first thing we need to do
+in order to create a like relationship
+between the front end and the back end
+of our application is to First create
+the front end and then create the back
+end so we did create the front end in
+the previous video but we're just going
+to show you again just so that we have a
+quick refresher it doesn't take that
+long so I figured what's the how I'm
+doing that so I'm just going to call it
+Ed your test C for end again and then
+I'm just going to again make sure that
+it
+returns Local Host
+73 which is our URL that it's going to
+connect
+to and that's been created and so that's
+pretty much what we did before we didn't
+really do much anything else and I'm
+also going to create the back end as
+well and we don't need to create a
+redirect URI for the back end because we
+are only going to be at actually logging
+in through the front end and then what
+we're going to do is we're going to get
+a access token from the front end that
+it can call the back end so that we can
+access the back
+end so there's a few things that we need
+to do in order to get that enabled so
+the first thing that we need to do is we
+need to make sure that the back end is
+able to accept access tokens and so the
+way that you make sure that the um back
+end can access access tokens is you
+actually need to go into the Manifest
+which is a bit of a icky thing to do but
+it's the only way you can currently do
+it and in online for it says access
+token accepted version which is
+currently null but in order to make sure
+that it'll actually accept an access
+token we need to say that this version
+is going to be um version number two
+that's just the version that gets
+created by default so that's the first
+thing we need to do the second thing
+that we need to do in our app
+registration is we need to actually
+create a scope so that the front end can
+actually gain an access token for the
+API so the way that you do that is you
+go into the section here called expose
+an API and this basically is saying okay
+I'm going to expose this application as
+an API and that means that other
+applications can call my application and
+so all we need to do here is we just
+need to add a application ID URI which
+is basically um you can just set it as
+the client ID of the Edy task of back
+end if you want but I quite like to make
+it like um a name so I like to I'm just
+going to call it Edy task for backend
+because that means that even if you
+decided to change your like client ID if
+you decided to create a new app
+registration as long as you had the same
+scope you wouldn't need to worry about
+changing the application ID URI like in
+the actual code itself again because
+it's going to be the same like no matter
+what app registration that you use as
+long as you have the scope and
+application ID URI enabled so that's
+just a little tip that I prefer to do
+rather than like putting the unique um
+ID in
+there of course you wouldn't be able to
+have like two of the same like edgy
+Tasco back ends in there you would have
+to have like one or the other like you
+wouldn't be able to add two to the same
+like front end application because then
+it would get confused so you would only
+do that if you knew that this was going
+to be a unique thing at one specific
+time and so the next thing that we do is
+we then add a scope so I'm just going to
+add like um a access as user scope for
+now so that we can show how you would
+access
+that and then you can say this is um
+ability to access the backend
+API um
+access as user scope to test
+C and then we're just going to give it
+that I actually want to give admins and
+users um the ability to consent but if
+you just want admins to be able to
+consent to it that's also that's also
+fine um all this would mean is like if
+um it was admin only they would have to
+Grant um permissions in the portal to do
+that and I can show you where you would
+do that so I'm just going to add that
+scop now and the final thing that we
+have to do on here is we have to say
+which of the front end applications are
+actually allowed to use this so I need
+to go and get the actual client ID from
+my front end and I can get that
+here and then I can also go back into
+here and I can then add the if I go into
+my expose API I can add the application
+client here and I can assign it this
+specific scope so the interesting thing
+is you can add multiple Scopes and
+multiple different clients can access
+this API through different Scopes if you
+want it to so I'm just going to add that
+that um here and now you've created the
+scope on the back end but you actually
+still need to do one more thing you have
+to actually say from the front end that
+we can access this this client so now
+we're going to go back to the front end
+so we go back to the app registrations
+and then we go to the front end and then
+we say okay well I want to be able to
+get this um scope so we then need to go
+to API permissions so the difference
+between exposing an API that's saying
+okay I am giving you per permissions to
+my API to my Cent to my um app
+registration whereas when you are going
+to API permissions you are saying I want
+access to this thing instead so this is
+about getting access rather than giving
+access so in here is where you would
+then get access so I can then say okay
+I'm going to add a permission in here
+and then I can go into API my
+organization uses and I can search by my
+app um registration for the back end and
+it's here because I've added it here and
+I've configured my client ID and it is
+there ready for me to access so all I
+need to do is now assign that scope to
+my application and I just need to
+specify delegate permissions so you can
+make it configurable so that it is
+application permissions but you would
+have to add at roles that's a different
+thing that we would need to do let me
+know if that's something that you want
+to see but at the moment we only have
+delegate permissions available
+and that is all that is needed to um
+give access to our from our front end to
+our back end the only thing I'm going to
+do here is I'm going to Grant um admin
+consent for the default directory
+here and the reason why I'm doing it
+here is because if not then when I log
+in then I'm going to have to do it every
+single user is going to have to give
+consent themselves whereas that if I as
+a admin give that consent like from me
+then they don't need to do that next
+time we're going to be going through how
+to get like python with fast API open
+running and we're going to be using fast
+API as your off in order to do that it's
+a really really nice Library I've really
+enjoyed working with it in the past and
+it's really really easy to get up and
+running with and get started with I'm
+also going to be doing a example in net
+and in node because no one could make
+their mind up on which one they wanted
+so I decided why not do all three just
+one after the other and that's all from
+me if you like this video please give it
+a thumbs up and subscribe I post daily
+content on my LinkedIn and I'm trying
+trying to post weekly content on my
+YouTube and on my blog thank you for
+watching goodbye
