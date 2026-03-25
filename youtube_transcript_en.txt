@@ -1,0 +1,536 @@
+hello guys what is up and welcome back
+to my channel in today's video we're
+going to be talking about using the
+Microsoft authentication library for
+authentication and authorization of your
+front end and your API so I have done a
+lot of authentication and authorization
+in my time at Microsoft I do a lot of it
+for customers that we're working with
+because it is something that's really
+really important to them to have a
+secure system and one of the ways that
+we do that is we use the Microsoft
+authentication library that like
+connects directly with a active
+directory actually it's Microsoft entry
+now but I always call it a active
+directory so I'm sort of like changing
+over the terminology and basically what
+that means is that you can then get the
+users from your your directory Microsoft
+entra to like actually like connect to
+specific app registrations and then you
+can then use that as a way to like log
+into your applications and it's a really
+really seamless experience and it's
+really really easy to get like up and
+running with and so in this video we're
+going to be showing you using the
+authorization code with proof key code
+exchange flow because that's how you
+would typically do it if all react then
+we're going to then like in the next
+video show you how you would then
+connect that to an API to get the data
+from the API if you need to be
+authenticated and authorized for that as
+well so one thing that I did want to ask
+before we get started in this video is
+would you prefer the API to be in python
+or would you prefer the API to be in
+like net or would you prefer it to be be
+in node so just so that I know which one
+I'm going to be like creating the back
+end in and then I could show you how we
+can then connect the front end to the
+back end by doing that now that you know
+what we're going to be using for our
+authentication and our authorization
+let's get into it so as you can see I
+have created an initial like Vite
+project using react typescript as the
+template and so if you just go to the
+Vite documentation here you can see that
+like there are a variety of different
+templates that it supports in both
+JavaScript and typescript and I have
+used the react typescript one and you
+can basically just do npm create um by
+with the template that you want to
+choose so that is what I did and I also
+ran npm install just so that it wouldn't
+take up into the video time so the first
+thing that we need to do for the actual
+like msal authentication is to create an
+app registration that we can use so I'm
+just going to create an app registration
+for the like project
+and that is what I'm going to do now and
+then we also need to specify what like
+the actual like organizational directory
+is going to be like is it going to be
+single tenant or multi-tenant so single
+tenant will mean that you will have to
+specify the tenant ID for logging in
+whereas when you do multi-tenant you
+don't have to specify a specific tenant
+ID you just like try and connect to the
+common Library thought authentication
+instead and so we're going to do single
+tenant and just say that we want to
+connect to our our specific tenant and
+then we're going to specify the redirect
+URI because we are using a single page
+application we need to say that it's
+going to be a single page application
+redirect URI and we also need to say um
+we're going to go to Local Host because
+we're just going to be testing on Local
+Host initially so notice here that it
+does say it must be a valid um URL and
+it also wouldn't let you like if I put
+in one 2 7 for example it won't let you
+do HTTP on its own unless it's Local
+Host so we're just going to put in Local
+Host here and we're going to put in uh
+the URL for right which is I think it's
+typically
+5173 if it's not I can quickly update
+that later but I'm pretty sure it's 5173
+so I'm just going to register that
+now and as you can see the Edy test CB
+front end has now been created with the
+application client ID and with a tenant
+ID so these are the values that you need
+to be aware of later on because they're
+the things that we're going to be using
+to change in the actual front end
+application so one of the things that I
+am using for help today is I'm using the
+samples that I used in the like
+Microsoft land documentation which are
+really really useful definitely
+recommend you check them out but then
+I'm going to show you how you can use
+them and integrate them with your
+project so in the samples if we go into
+the samples here
+it will show you you have authentication
+and authorization we're just going to be
+doing the authentication for this
+tutorial and you can see you have a like
+selection of different um options to
+choose from so I'm going to choose sign
+in react and if I go to the Spy
+application in here you will see that
+there are a few different files that we
+need to be aware of the first file that
+we need to be aware of is is the off
+config file and this will be the file
+that you actually like specify the like
+client ID and the authority that you
+need to use so you got your client ID
+here and your Authority here so I'm just
+going to take this file here and copy
+that into my local like uh
+machine and then I'm just going to
+create an off folder for all the
+authentication that I'm going to be
+doing on the front end and I'm also
+going to add that file in here so I'm
+going to be using Kebab case for my
+project naming but you use whichever
+convention that you're familiar with
+that's my preference
+personally so there are some options in
+here like if you want to do silence
+single sign on between like applications
+then you can do that but I'm going to
+leave that for now and I'm just going to
+copy what is already there and then like
+just talk through what's there for now
+so if we have a look at what's in
+here we will see that we need to specify
+the client ID and the authority ID so um
+the client ID is the if we go back to
+here is is this thing here so we just
+need to copy that and we need to add
+that into our
+[Music]
+authentication and then we also have the
+authority idea that we need as well so
+if I'm I'm just going to use Microsoft
+uh
+Authority uh and that will give us the
+actual like list of authority URLs that
+are commonly used so if we go into here
+you can see you've got common Authority
+URLs so we've got the one that will be
+used for single um teny which is this
+one here and we also have the common one
+which I spoke about earlier where is if
+you use multiple tenants you typically
+on this one and then you've got
+organization and consumer ones are like
+typically done for businesses so I'm
+just going to copy this one here and I'm
+going to add that to my project as well
+and this will replace the authority URL
+and I also need to get my tenant from my
+like app registration as well
+[Music]
+so I'm just going to remove like these
+comments cuz I find comments very very
+like um spammy so I'm going to remove
+them personally but if you want to like
+read them and like see what like the
+actual comments are saying just to see
+if you need to change any of these
+default configurations then you are more
+than happy to do so
+you'll notice here that there's a era
+here where it says as your msal browser
+cannot be found so what we need to do is
+we need to actually install that so I'm
+just going to do mpm install and then
+I'm going to copy that
+here now that's added there is also
+another library that we need to install
+as well which is called Ms reacts I'm
+just going to do that as well
+well these are the two libraries that we
+um are going to be using for react so
+they're the only things that we need for
+msal we you might notice that we got a
+couple of errors here this is just
+because we are using typescript and so
+we just need to infer the usage
+typically you wouldn't use any but like
+these are um not clear like what what
+the properties are going to be so I'm
+just going to put them in there for now
+just so that we don't get those errors
+and if we just talk through what these
+logo options are doing basically like
+any logs that are done from msal will be
+added to the console from this so
+typically like you will end up getting a
+lot of log level info um just because
+it's constantly like validating the
+user's identity so you might want to
+remove these two I'm par going to like
+keep them in for now so you can see what
+I mean these are just two things that
+you might want to consider like removing
+if you don't need them and so now we
+need to go into our like main file where
+we are going to to actually set up the
+authentication so you will see if I go
+back to here and I go to the like
+samples if I go to the like index. Json
+file there's a bit of setup in here that
+basically is used to like Encompass the
+application within the authentication so
+I am going to use this but what I'm
+going to do is I'm going to put this
+into a off provider because I just think
+that's a little bit cleaner in terms of
+how to work with it and typically how
+you would do it so I can just copy this
+information here and create a new
+authentication provider
+hook so I'm just going to create a
+folder called hooks in here and I'm just
+going to do
+a one for all
+provider it should be
+TSX then we can do a
+export
+prer and we're typically what we're
+saying is we're going to pass in the
+children components to this and make
+sure that when we pass in those children
+components they then get returned inside
+the off
+provider so I can copy the configuration
+within here so this is the configuration
+that we've just copied from the like
+samples and we're just going to wrap
+that in here so that we can create an
+off
+[Music]
+provider so one thing that I've noticed
+is that I think there's a little book
+here in this sample because when you
+look on line 9 this is erroring and you
+can see that it's trying to get the
+active account and it's trying to get
+zero but if you look on line seven the
+MSL instance. getet active account
+doesn't exist it's check that it doesn't
+currently exist and it's checking that
+there is an active account in get all
+accounts so I'm pretty sure that this
+needs to be changed to get all accounts
+so that might be something to consider
+when you're looking at like samples like
+this that they might have some bugs in
+there that you wouldn't necessarily
+realize that they're bugs unless you are
+doing some critical thinking of okay
+what makes sense for this to go here so
+I do need to definitely do a pull
+request for that actually so I will do
+that shortly after this tutorial
+so this is just saying that the children
+isn't declared because we are using
+typescripts I'm just going to create a
+um prop which basically like specifies
+the type that children are going to be
+so I'll provid
+props and I'm just going to specify that
+children is a react
+node and then I can specify here that
+the
+[Music]
+so we've still got a few errors here and
+again this is just because we have like
+we're using the JavaScript code and
+we're moving it to typescript so like
+the payload here is trying to use the
+account info but actually what it needs
+is the authentication result so this is
+just saying okay well only
+authentication results I have type have
+the um like like variable account so
+what I'm going to do is I'm going to
+cast that to authentication result first
+before we pass it in
+[Music]
+so now the authentication provider is
+passing in the like is is getting the
+msal instance and then it's checking
+whether or not the current account is
+active if it's not active and get all
+accounts is act like has got an active
+account in there it's basically saying
+set the active account to be the like
+first active account in the list and
+then if if that's not true then it also
+then has an event call back as well
+which basically says if there been a
+successful login then also set the
+active account as
+well once that's done we can then like
+basically say like return the results of
+this off provider within a msal
+provider we can set the instance of this
+MSL
+provider to be the current instance that
+we've
+instantiated and then inside of that
+msal provider that's where we can put
+our children nodes
+once that's done we can then export this
+into our
+[Music]
+hook and now we have a successful off
+provider created and so the off provider
+is then can then be used in the main
+class to actually like pass through to
+like incase the like application so that
+is what we're going to do next
+[Music]
+I'm and then now we have this off
+provider we can now successfully like
+just Encompass our our application
+within the off provider and this is
+what's going to allow us to actually log
+into the off provider through our
+application
+so now that's done we now can actually
+go into our application here and I'm
+just going to rename this to lowercase
+and Havoc up case as well just because
+that's my preference and so I'm just
+going to go ahead and do that same with
+the CSS I'm not really sure where they
+have it capital case when most react
+applications are like Kebab case so if
+someone knows why that's the case please
+tell me but I'm just going to add that
+in there and so what I'm going to do now
+is I'm just going to go and look at what
+they have in the app like Jason here you
+can see here that they do have like the
+use msal instance that they're getting
+in which will be get from the like
+provider that it's been wrapped in and
+then it will also be they have a handle
+redirect that we have here so what we're
+going to do in our Lake section is we're
+going to have a active account and we're
+going to have a unactive Account button
+that we're going to use and basically
+we're just going to say if authenticated
+use this template and if not
+authenticated use that template so this
+is the like code what is essentially
+doing something similar so we're just
+going to copy basically that on what
+that's doing and yeah that's that's
+pretty much
+it so if I just copy this
+here and put that in here
+[Music]
+I'm not going to bother like showing the
+claims for now but what I'm going to do
+is I'm just going to have a button in
+here that says sign out and then you are
+log currently logged in and if you are
+logged in I'm going to have if you you
+are not logged in I'm going to have a
+sign in button that allows you to log in
+[Music]
+[Music]
+the reason why I'm not bothering too
+much about keeping the template is
+because I think we're not going to be
+using that template for this application
+this is just our starter application and
+then like when we go into the actual
+like building of the application we're
+going to be changing this anyway because
+we're going to be adding some roots and
+and stuff to like handle how to how to
+do this
+[Music]
+so what this is saying is you've got
+this authenticated template for when you
+are actually authenticated and you've
+got this unauthentic template for when
+you are not authenticated and I've just
+realized I need to change this to be
+login and this needs to be please sign
+in
+so up here you can see we've got this
+handle rir that is there and I'm just
+going to like quickly fix these like
+hours that we're
+getting but basically all it's saying is
+that we need to reference the
+appropriate um fields from the MS
+provider that we're using and this is
+handle redirect um so this is handle log
+in redirect we also need to have a
+handle log out redirect as well and so
+you can just look up the documentation
+for what the handle log out redirect is
+but I'm just going to copy that in as
+[Music]
+well so once we have those in we can
+just PR this through to our button so we
+can just do
+onclick it would be good if I stopped
+getting them mixed up wouldn't
+[Music]
+it so here what we're saying is in our
+unauthenticated template we have a
+button that want where we want to log in
+and we want to say please sign in and
+then in our like authenticated template
+we are checking we can log we have our
+active account and if we do we have a
+logout button and uh you are signed in
+like option as well
+[Music]
+just going to add this I'm just going to
+change this class to be card because
+that's what we had before and I'm pretty
+sure that it's all we need to do for
+this class and they are all the things
+that I needed in order to get this up
+and running so I'm just going to check
+that I've got everything that I need so
+we've got our client ID and our
+Authority which is what we need for our
+like application we've got our redirect
+URI which will like redirect to our like
+domain and then our like the end point
+which is like we just done back stash
+here and then we have the default bit
+configuration as well and then in our
+main like file we do have the off
+provider which is here and we also are
+passing through the off provider like
+and encasing our application into that
+in our application we are then getting
+the instance the active account we have
+a handle login request and a handle
+logout request and then like depending
+on whether or not we are authenticated
+are not authenticated we are saying you
+even want to log out or log in and
+finally we have our off provider which
+is basically setting the active account
+if it is
+there and so I'm just going to win that
+now so like if you're not familiar with
+that you can basically find the like
+scripts that you need to run in in this
+like package.json file or whichever like
+package manager that you are using and
+if you look here you can see that you've
+got like npm rev npm R build npm1 Lin or
+npm1 preview npm1 Dev will run it in De
+development mode for
+you so now if I go to your local
+host 5
+5173 you now should see that we have our
+application here we have a little login
+button that says please sign in and then
+if we log in successfully which will
+take us to our like client registration
+that we need to accept which like this
+will only happen once you'll only be
+asked to accept these permissions well
+one time but then once we've accepted
+you'll then see that we can now log out
+uh we can then log out and I'm just
+going to leave that there and then we
+can log in as well again and then keep
+logging
+out there we go and so that's pretty
+much it uh I am just going to change the
+log out to match the like login redirect
+so this should be a login redirect
+rather than a
+popup and then I'm just going to change
+that
+now just going to have a quick look at
+what like the
+expected uh this should be log out not
+log in bloody this is my problem I don't
+read things
+properly there we go and so now the
+actual like if I log in again you can
+see I'm logging in and then if I log out
+it should like do the same thing so yeah
+perfect so that's pretty much how we
+would like get our msal instance into
+our application next week I'm going next
+time I'm going to show you how you can
+then connect it to an API and then I'm
+also going to show you how how you can
+use the authentication templates and the
+unauthenticated templates to work with
+like um react router like I said in the
+beginning of this video do you want me
+to do the back end in Python node or do
+you want me to do it in like doet please
+let me know and then I will do that next
+thank you so much for watching I post
+weekly content on my YouTube and on my
+blog and I also post daily content on my
+LinkedIn see you next week guys
